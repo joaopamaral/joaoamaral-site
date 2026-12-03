@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contribuições open source · Joao Amaral</title>
+<meta name="description" content="Construo plataformas de dados: a orquestração, o ELT, os metadados e a linhagem de que analistas, cientistas e agentes de IA dependem.">
+<meta property="og:title" content="Contribuições open source · Joao Amaral">
+<meta property="og:description" content="Construo plataformas de dados: a orquestração, o ELT, os metadados e a linhagem de que analistas, cientistas e agentes de IA dependem.">
+<meta property="og:image" content="../../assets/game-preview.png">
+<link rel="alternate" hreflang="en" href="../../open-source/">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<div class="aurora" aria-hidden="true"></div>
+<header class="nav">
+  <a class="brand" href="../../pt/">Joao Amaral</a>
+  <nav>
+    <a href="../../pt/#writing">Artigos</a>
+    <a href="../../pt/open-source/">Open source</a>
+    <a href="../../pt/about/">Sobre</a>
+  </nav>
+  <a class="play" href="../../game/?lang=pt" data-play>RPG da carreira ▶</a>
+  <a class="lang" href="../../open-source/" hreflang="en">English</a>
+</header>
+
+<main id="top">
+  <section class="block first">
+    <p class="kicker">Pull requests mergeados</p>
+    <h1 class="small">Contribuições open source</h1>
+    <p class="sub">Quando a correção pertence ao upstream, ela vai para o upstream. Pull requests mergeados, direto do GitHub.</p>
+    <div class="projects" data-oss-list>
+      <article class="project">
+        <h3>Apache Airflow</h3>
+        <ul class="prs">
+          <li><a href="https://github.com/apache/airflow/pull/42844" rel="noopener">Fix revoke Dag stale permission on airflow &lt; 2.10</a><small>apache/airflow #42844 · mergeado em 2024-10-25</small></li>
+          <li><a href="https://github.com/apache/airflow/pull/41809" rel="noopener">Keep FAB compatibility for versions before 1.3.0 in 2.10</a><small>apache/airflow #41809 · mergeado em 2024-08-28</small></li>
+          <li><a href="https://github.com/apache/airflow/pull/41549" rel="noopener">Keep compatibility with old FAB versions</a><small>apache/airflow #41549 · mergeado em 2024-08-20</small></li>
+          <li><a href="https://github.com/apache/airflow/pull/40703" rel="noopener">Allow set Dag Run resource into Dag Level permission</a><small>apache/airflow #40703 · mergeado em 2024-08-08</small></li>
+          <li><a href="https://github.com/apache/airflow/pull/36800" rel="noopener">Fix airflow-scheduler exiting with code 0 on exceptions</a><small>apache/airflow #36800 · mergeado em 2024-01-15</small></li>
+          <li><a href="https://github.com/apache/airflow/pull/36693" rel="noopener">Fix Callback exception when a removed task is the last one in the task instance list</a><small>apache/airflow #36693 · mergeado em 2024-01-15</small></li>
+          <li><a href="https://github.com/apache/airflow/pull/32051" rel="noopener">Fix LivyHook TypeError exception on session_id log format</a><small>apache/airflow #32051 · mergeado em 2023-06-27</small></li>
+        </ul>
+      </article>
+      <article class="project">
+        <h3>OpenMetadata</h3>
+        <ul class="prs">
+          <li><a href="https://github.com/open-metadata/OpenMetadata/pull/37501" rel="noopener">Resolve cross-database view lineage via a scoped database-wildcard fallback</a><small>open-metadata/OpenMetadata #37501 · mergeado em 2026-11-27</small></li>
+          <li><a href="https://github.com/open-metadata/OpenMetadata/pull/37596" rel="noopener">Restrict the Trino table comments query to the filtered tables</a><small>open-metadata/OpenMetadata #37596 · mergeado em 2026-11-23</small></li>
+          <li><a href="https://github.com/open-metadata/OpenMetadata/pull/27111" rel="noopener">Native Elasticsearch vector search support</a><small>open-metadata/OpenMetadata #27111 · mergeado em 2026-07-17</small></li>
+        </ul>
+      </article>
+      <article class="project">
+        <h3>Apache Superset</h3>
+        <ul class="prs">
+          <li><a href="https://github.com/apache/superset/pull/37574" rel="noopener">Check app context before session removal in Celery teardown</a><small>apache/superset #37574 · mergeado em 2026-06-17</small></li>
+          <li><a href="https://github.com/apache/superset/pull/37582" rel="noopener">Add MariaDB DDL fix for NOCYCLE syntax</a><small>apache/superset #37582 · mergeado em 2026-04-22</small></li>
+        </ul>
+      </article>
+      <article class="project">
+        <h3>Meltano</h3>
+        <ul class="prs">
+          <li><a href="https://github.com/meltano/sdk/pull/3040" rel="noopener">Avoid emitting empty state value from target</a><small>meltano/sdk #3040 · mergeado em 2025-05-15</small></li>
+          <li><a href="https://github.com/meltano/meltano/pull/9258" rel="noopener">Avoid writing empty state after an invalid STATE message</a><small>meltano/meltano #9258 · mergeado em 2025-05-14</small></li>
+          <li><a href="https://github.com/meltano/sdk/pull/2844" rel="noopener">Avoid write empty state</a><small>meltano/sdk #2844 · mergeado em 2025-01-29</small></li>
+          <li><a href="https://github.com/meltano/sdk/pull/2243" rel="noopener">Force flattened record according to provided flattened schema</a><small>meltano/sdk #2243 · mergeado em 2024-02-15</small></li>
+        </ul>
+      </article>
+      <article class="project">
+        <h3>SQLFluff</h3>
+        <ul class="prs">
+          <li><a href="https://github.com/sqlfluff/sqlfluff/pull/6382" rel="noopener">Show parse violations when running fix with --show-lint-violations</a><small>sqlfluff/sqlfluff #6382 · mergeado em 2024-10-30</small></li>
+        </ul>
+      </article>
+      <article class="project">
+        <h3>Singer taps</h3>
+        <ul class="prs">
+          <li><a href="https://github.com/leag/tap-zendesk-sell/pull/4" rel="noopener">Add deal unqualified stream and fix some schemas</a><small>leag/tap-zendesk-sell #4 · mergeado em 2025-04-25</small></li>
+          <li><a href="https://github.com/MeltanoLabs/tap-klaviyo/pull/51" rel="noopener">Increase schemas page size</a><small>MeltanoLabs/tap-klaviyo #51 · mergeado em 2024-02-17</small></li>
+          <li><a href="https://github.com/MeltanoLabs/tap-klaviyo/pull/49" rel="noopener">Fix profiles schema</a><small>MeltanoLabs/tap-klaviyo #49 · mergeado em 2024-02-15</small></li>
+          <li><a href="https://github.com/hotgluexyz/tap-mixpanel/pull/15" rel="noopener">Fix backoff strategy for 429 Too Many Requests</a><small>hotgluexyz/tap-mixpanel #15 · mergeado em 2023-12-04</small></li>
+          <li><a href="https://github.com/singer-io/tap-github/pull/196" rel="noopener">Fix incorrect format of discussion_url field in releases schema</a><small>singer-io/tap-github #196 · mergeado em 2023-06-29</small></li>
+        </ul>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>© 2026 Joao Amaral · <a href="https://wordpress.com/" rel="noopener">Orgulhosamente mantido com WordPress</a></p>
+</footer>
+
+<dialog class="game" data-game aria-label="RPG da carreira">
+  <div class="game-bar">
+    <b>RPG da carreira</b>
+    <span class="dim">Setas ou WASD para andar, E para conversar, ou só toque.</span>
+    <a href="../../game/?lang=pt" target="_blank" rel="noopener">Abrir em nova aba ↗</a>
+    <button type="button" data-close>Fechar ✕</button>
+  </div>
+  <iframe title="RPG da carreira" data-src="../../game/?embed=1&amp;lang=pt" allow="fullscreen"></iframe>
+</dialog>
+
+<script type="application/json" id="oss-live">{"query":"author:joaopamaral type:pr is:merged is:public -org:Automattic -user:joaopamaral","openQuery":"author:joaopamaral type:pr is:open is:public -org:Automattic -user:joaopamaral","openRepos":[{"repo":"apache/superset","date":"2026-11-18"},{"repo":"open-metadata/OpenMetadata","date":"2026-11-10"},{"repo":"WordPress/wp-bench","date":"2026-10-30"},{"repo":"sqlalchemy-redshift/sqlalchemy-redshift","date":"2026-09-30"},{"repo":"apache/airflow","date":"2026-08-18"},{"repo":"singer-io/tap-intercom","date":"2026-04-03"}],"latestProjects":6,"projects":[{"name":"Apache Airflow","repo":"^apache\\/airflow$"},{"name":"OpenMetadata","repo":"^open-metadata\\/"},{"name":"Apache Superset","repo":"^apache\\/superset$"},{"name":"Meltano","repo":"^meltano\\/"},{"name":"SQLFluff","repo":"^sqlfluff\\/"},{"name":"Singer taps","repo":"\\/(tap|target)-"},{"name":"sqlalchemy-redshift","repo":"^sqlalchemy-redshift\\/"},{"name":"wp-bench","repo":"\\/wp-bench$"}],"curated":{"apache/airflow#42844":"Fix revoke Dag stale permission on airflow \u003c 2.10","apache/airflow#41809":"Keep FAB compatibility for versions before 1.3.0 in 2.10","apache/airflow#41549":"Keep compatibility with old FAB versions","apache/airflow#40703":"Allow set Dag Run resource into Dag Level permission","apache/airflow#36800":"Fix airflow-scheduler exiting with code 0 on exceptions","apache/airflow#36693":"Fix Callback exception when a removed task is the last one in the task instance list","apache/airflow#32051":"Fix LivyHook TypeError exception on session_id log format","open-metadata/OpenMetadata#37501":"Resolve cross-database view lineage via a scoped database-wildcard fallback","open-metadata/OpenMetadata#37596":"Restrict the Trino table comments query to the filtered tables","open-metadata/OpenMetadata#27111":"Native Elasticsearch vector search support","apache/superset#37574":"Check app context before session removal in Celery teardown","apache/superset#37582":"Add MariaDB DDL fix for NOCYCLE syntax","meltano/sdk#3040":"Avoid emitting empty state value from target","meltano/meltano#9258":"Avoid writing empty state after an invalid STATE message","meltano/sdk#2844":"Avoid write empty state","meltano/sdk#2243":"Force flattened record according to provided flattened schema","sqlfluff/sqlfluff#6382":"Show parse violations when running fix with --show-lint-violations","leag/tap-zendesk-sell#4":"Add deal unqualified stream and fix some schemas","MeltanoLabs/tap-klaviyo#51":"Increase schemas page size","MeltanoLabs/tap-klaviyo#49":"Fix profiles schema","hotgluexyz/tap-mixpanel#15":"Fix backoff strategy for 429 Too Many Requests","singer-io/tap-github#196":"Fix incorrect format of discussion_url field in releases schema"},"merged":"mergeado em"}</script>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

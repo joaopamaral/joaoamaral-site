@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About me · Joao Amaral</title>
+<meta name="description" content="I build data platforms: the orchestration, ELT, metadata and lineage that analysts, scientists and AI agents rely on.">
+<meta property="og:title" content="About me · Joao Amaral">
+<meta property="og:description" content="I build data platforms: the orchestration, ELT, metadata and lineage that analysts, scientists and AI agents rely on.">
+<meta property="og:image" content="../assets/game-preview.png">
+<link rel="alternate" hreflang="pt-BR" href="../pt/about/">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<div class="aurora" aria-hidden="true"></div>
+<header class="nav">
+  <a class="brand" href="../">Joao Amaral</a>
+  <nav>
+    <a href="../#writing">Writing</a>
+    <a href="../open-source/">Open source</a>
+    <a href="../about/">About</a>
+  </nav>
+  <a class="play" href="../game/?lang=en" data-play>Career RPG ▶</a>
+  <a class="lang" href="../pt/about/" hreflang="pt-BR">Português</a>
+</header>
+
+<main id="top">
+  <section class="block first about">
+    <div class="bio">
+      <p class="kicker">Senior Data Engineer · Automattic</p>
+      <h1 class="small">About me</h1>
+      <p>I'm a data engineer. I studied control and automation engineering in Belo Horizonte, wrote industrial software for the mining industry, and then spent years at Embraer, where engineering software slowly turned into data work.</p>
+      <p>Today I work on the data platform at Automattic: orchestration, ELT, metadata and lineage. Over these years I have contributed to a lot of open source projects, fixing bugs we ran into and building new features that are now available to everyone.</p>
+      <p>The short version of my career is a game you can play. The long version is on LinkedIn.</p>
+      <p class="actions">
+        <a class="btn primary" href="../game/?lang=en" data-play>Play my career <span aria-hidden="true">▶</span></a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/joaopaamaral" rel="me noopener">Full career on LinkedIn ↗</a>
+      </p>
+    </div>
+    <article class="tile accent">
+      <p class="tag">Working with AI agents</p>
+      <ul>
+        <li>Native vector search for the OpenMetadata catalog on Elasticsearch, merged upstream: the base for semantic search over data assets.</li>
+        <li>Opened the data platform to AI agents through MCP servers: catalog, orchestration, BI and SQL.</li>
+        <li>Helped write the instructions and workflows that let coding agents develop and test data transformations in the team repository.</li>
+        <li>Wrote instructions for agents to optimise Spark queries from the execution plan and the run history.</li>
+        <li>Built an environment where AI agents prototype interactive interfaces and dashboards, connected to the data and its context.</li>
+      </ul>
+    </article>
+  </section>
+</main>
+
+<footer>
+  <p>© 2026 Joao Amaral · <a href="https://wordpress.com/" rel="noopener">Proudly powered by WordPress</a></p>
+</footer>
+
+<dialog class="game" data-game aria-label="Career RPG">
+  <div class="game-bar">
+    <b>Career RPG</b>
+    <span class="dim">Arrow keys or WASD to walk, E to talk, or just tap.</span>
+    <a href="../game/?lang=en" target="_blank" rel="noopener">Open in a new tab ↗</a>
+    <button type="button" data-close>Close ✕</button>
+  </div>
+  <iframe title="Career RPG" data-src="../game/?embed=1&amp;lang=en" allow="fullscreen"></iframe>
+</dialog>
+
+<script type="application/json" id="oss-live">{"query":"author:joaopamaral type:pr is:merged is:public -org:Automattic -user:joaopamaral","openQuery":"author:joaopamaral type:pr is:open is:public -org:Automattic -user:joaopamaral","openRepos":[{"repo":"apache/superset","date":"2026-11-18"},{"repo":"open-metadata/OpenMetadata","date":"2026-11-10"},{"repo":"WordPress/wp-bench","date":"2026-10-30"},{"repo":"sqlalchemy-redshift/sqlalchemy-redshift","date":"2026-09-30"},{"repo":"apache/airflow","date":"2026-08-18"},{"repo":"singer-io/tap-intercom","date":"2026-04-03"}],"latestProjects":6,"projects":[{"name":"Apache Airflow","repo":"^apache\\/airflow$"},{"name":"OpenMetadata","repo":"^open-metadata\\/"},{"name":"Apache Superset","repo":"^apache\\/superset$"},{"name":"Meltano","repo":"^meltano\\/"},{"name":"SQLFluff","repo":"^sqlfluff\\/"},{"name":"Singer taps","repo":"\\/(tap|target)-"},{"name":"sqlalchemy-redshift","repo":"^sqlalchemy-redshift\\/"},{"name":"wp-bench","repo":"\\/wp-bench$"}],"curated":{"apache/airflow#42844":"Fix revoke Dag stale permission on airflow \u003c 2.10","apache/airflow#41809":"Keep FAB compatibility for versions before 1.3.0 in 2.10","apache/airflow#41549":"Keep compatibility with old FAB versions","apache/airflow#40703":"Allow set Dag Run resource into Dag Level permission","apache/airflow#36800":"Fix airflow-scheduler exiting with code 0 on exceptions","apache/airflow#36693":"Fix Callback exception when a removed task is the last one in the task instance list","apache/airflow#32051":"Fix LivyHook TypeError exception on session_id log format","open-metadata/OpenMetadata#37501":"Resolve cross-database view lineage via a scoped database-wildcard fallback","open-metadata/OpenMetadata#37596":"Restrict the Trino table comments query to the filtered tables","open-metadata/OpenMetadata#27111":"Native Elasticsearch vector search support","apache/superset#37574":"Check app context before session removal in Celery teardown","apache/superset#37582":"Add MariaDB DDL fix for NOCYCLE syntax","meltano/sdk#3040":"Avoid emitting empty state value from target","meltano/meltano#9258":"Avoid writing empty state after an invalid STATE message","meltano/sdk#2844":"Avoid write empty state","meltano/sdk#2243":"Force flattened record according to provided flattened schema","sqlfluff/sqlfluff#6382":"Show parse violations when running fix with --show-lint-violations","leag/tap-zendesk-sell#4":"Add deal unqualified stream and fix some schemas","MeltanoLabs/tap-klaviyo#51":"Increase schemas page size","MeltanoLabs/tap-klaviyo#49":"Fix profiles schema","hotgluexyz/tap-mixpanel#15":"Fix backoff strategy for 429 Too Many Requests","singer-io/tap-github#196":"Fix incorrect format of discussion_url field in releases schema"},"merged":"merged"}</script>
+<script src="../assets/site.js"></script>
+</body>
+</html>
