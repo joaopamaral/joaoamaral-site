@@ -7,6 +7,9 @@
 // The pages are complete HTML: scripts only add the live GitHub refresh and the game window.
 const fs = require("fs"), path = require("path");
 const root = path.join(__dirname, "..");
+// Optional: GAME_URL builds pages that load the game from another address (the hosted copy) instead of game/,
+// and OUT writes them, with assets/, to another folder. Used for the copy of the site that lives on WordPress.
+const GAME_URL = process.env.GAME_URL || "", OUT = process.env.OUT ? path.resolve(process.env.OUT) : root;
 const window = {};
 eval(fs.readFileSync(path.join(root, "game/data.js"), "utf8"));
 eval(fs.readFileSync(path.join(root, "game/texts.js"), "utf8"));
@@ -31,7 +34,7 @@ function page(lang, slug) {
   const top = (lang === "pt" ? "../" : "") + (slug ? "../" : "");       // back to the folder that holds assets/ and game/
   const home = top + (lang === "pt" ? "pt/" : ""), other = top + (lang === "en" ? "pt/" : "") + (slug ? slug + "/" : "");
   const otherCode = lang === "en" ? "pt-BR" : "en";
-  const game = `${top}game/?lang=${lang}`;
+  const gameBase = GAME_URL || `${top}game/`, game = `${gameBase}?lang=${lang}`;
   const pr = it => `<li><a href="https://github.com/${esc(it.repo)}/pull/${it.n}" rel="noopener">${esc(it.title)}</a><small>${esc(it.repo)} #${it.n} · ${ui("merged")} ${esc(it.date)}</small></li>`;
   const date = iso => new Date(iso + "T12:00:00Z").toLocaleDateString(lang === "pt" ? "pt-BR" : "en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
 
@@ -184,7 +187,7 @@ function page(lang, slug) {
     <a href="${game}" target="_blank" rel="noopener">${s("gameNewTab")} ↗</a>
     <button type="button" data-close>${s("gameClose")} ✕</button>
   </div>
-  <iframe title="${s("gameTitle")}" data-src="${top}game/?embed=1&amp;lang=${lang}" allow="fullscreen"></iframe>
+  <iframe title="${s("gameTitle")}" data-src="${gameBase}?embed=1&amp;lang=${lang}" allow="fullscreen"></iframe>
 </dialog>
 
 <script type="application/json" id="oss-live">${live}</script>
@@ -195,8 +198,9 @@ function page(lang, slug) {
 }
 
 ["en", "pt"].forEach(lang => ["", "about", "open-source"].forEach(slug => {
-  const dir = path.join(root, lang === "pt" ? "pt" : "", slug);
+  const dir = path.join(OUT, lang === "pt" ? "pt" : "", slug);
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, "index.html"), page(lang, slug));
 }));
+if (OUT !== root) fs.cpSync(path.join(root, "assets"), path.join(OUT, "assets"), { recursive: true });
 console.log("built 6 pages");

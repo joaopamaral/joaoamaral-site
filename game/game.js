@@ -403,6 +403,8 @@
       el.textContent = t(el.getAttribute("data-i18n"));
     });
     canvas.setAttribute("aria-label", t("canvas"));
+    var homeLink = document.getElementById("home");
+    homeLink.textContent = t("siteLink"); homeLink.href = data.player.site + (lang === "pt" ? "pt/" : "");
     var btn = document.getElementById("lang");
     btn.textContent = t("switchTo"); btn.setAttribute("aria-label", t("switchLabel"));
     dlg = null;                                         // an open dialogue was written in the old language

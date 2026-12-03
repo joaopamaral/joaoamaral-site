@@ -12,6 +12,8 @@
   button { font:inherit; color:var(--ink); background:var(--line); border:0; border-radius:4px; padding:4px 10px; cursor:pointer; }
   header { padding:16px 18px 10px; display:flex; flex-wrap:wrap; gap:6px 18px; align-items:baseline; }
   header h1 { margin:0; font-size:20px; }
+  #home { flex:1 0 100%; font-size:13px; color:var(--dim); text-decoration:none; }
+  #home:hover, #home:focus-visible { color:inherit; text-decoration:underline; }
   header p { margin:0; color:var(--dim); flex:1 1 320px; }
   .hint { padding:0 18px 10px; margin:0; color:var(--dim); font-size:13px; max-width:1100px; }
   main { display:flex; flex-wrap:wrap; gap:14px; padding:0 18px 18px; }
@@ -48,6 +50,7 @@
 </head>
 <body>
 <header>
+  <a id="home"></a>
   <h1 id="name"></h1>
   <p id="headline"></p>
   <button id="lang" type="button"></button>

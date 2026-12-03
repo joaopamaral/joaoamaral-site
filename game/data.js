@@ -4,6 +4,7 @@
 window.PORTFOLIO = {
   player: {
     name: "Joao Amaral",
+    site: "https://joaoamaral.blog/",                    // the personal site this game belongs to
     github: "joaopamaral",
     linkedin: "https://www.linkedin.com/in/joaopaamaral"
   },

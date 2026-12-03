@@ -746,6 +746,10 @@ window.TEXTS = {
       en: "Top-down role-playing map of a career, from university to today",
       pt: "Mapa de RPG visto de cima de uma carreira, da universidade até hoje"
     },
+    siteLink: {
+      en: "← Back to joaoamaral.blog",
+      pt: "← Voltar para joaoamaral.blog"
+    },
     switchTo: {
       en: "Português",
       pt: "English"
