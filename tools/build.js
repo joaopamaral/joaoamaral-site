@@ -158,6 +158,8 @@ function page(lang, slug) {
 <meta property="og:description" content="${esc(tr(T.site.about))}">
 <meta property="og:image" content="${top}assets/game-preview.png">
 <link rel="alternate" hreflang="${otherCode}" href="${other}">
+<link rel="icon" type="image/svg+xml" href="${top}assets/icon.svg">
+<link rel="apple-touch-icon" href="${top}assets/icon-512.png">
 <link rel="stylesheet" href="${top}assets/site.css">
 </head>
 <body>

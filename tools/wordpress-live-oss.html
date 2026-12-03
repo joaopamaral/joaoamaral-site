@@ -1,0 +1,111 @@
+<!-- wp:html -->
+<script>
+/* Refreshes the open source lists on this page from the public GitHub search API (source: tools/wordpress-live-oss.html
+   in github.com/joaopamaral/joaoamaral-site). The lists already in the page stay when GitHub cannot be reached. */
+(function () {
+  "use strict";
+  if (typeof fetch !== "function") return;
+  var chips = document.querySelector("p.big-chips"), projects = document.querySelector(".projects");
+  var latest = projects ? null : document.querySelector("ul.prs");
+  if (!chips && !projects && !latest) return;
+
+  var merged = /^\/pt(\/|$)/.test(location.pathname) ? "mergeado em" : "merged";
+  var RULES = [["Apache Airflow", /^apache\/airflow$/i], ["OpenMetadata", /^open-metadata\//i], ["Apache Superset", /^apache\/superset$/i],
+    ["Meltano", /^meltano\//i], ["SQLFluff", /^sqlfluff\//i], ["Singer taps", /\/(tap|target)-/i],
+    ["sqlalchemy-redshift", /^sqlalchemy-redshift\//i], ["wp-bench", /\/wp-bench$/i]];
+  var TTL = 6 * 3600 * 1000, LATEST = 4, CHIPS = 6;
+
+  // Titles already in the page were reviewed by hand: keep them for the pull requests they belong to.
+  var known = {};
+  Array.prototype.forEach.call(document.querySelectorAll("ul.prs a"), function (a) { known[a.href] = a.textContent; });
+
+  function projectOf(repo) {
+    for (var i = 0; i < RULES.length; i++) if (RULES[i][1].test(repo)) return RULES[i][0];
+    return repo;
+  }
+  function clean(s) {
+    s = String(s).replace(/^fixes\s+#\d+:\s*/i, "").replace(/^(fix|feat|feature|chore|docs|refactor)(\([^)]*\))?:\s*/i, "").replace(/`/g, "");
+    return s.charAt(0).toUpperCase() + s.slice(1);
+  }
+  function search(state) {
+    var key = "oss-live-" + state;
+    try {
+      var saved = JSON.parse(localStorage.getItem(key) || "null");
+      if (saved && Date.now() - saved.t < TTL) return Promise.resolve(saved.items);
+    } catch (err) { /* unreadable cache: fetch again */ }
+    var q = "author:joaopamaral type:pr is:" + state + " is:public -org:Automattic -user:joaopamaral";
+    return fetch("https://api.github.com/search/issues?per_page=100&sort=created&order=desc&q=" + encodeURIComponent(q))
+      .then(function (r) { if (!r.ok) throw new Error("GitHub " + r.status); return r.json(); })
+      .then(function (body) {
+        var items = (body.items || []).map(function (it) {
+          return { repo: String(it.repository_url || "").replace(/^.*\/repos\//, ""), n: it.number, url: String(it.html_url || ""),
+            title: String(it.title || ""), opened: String(it.created_at || "").slice(0, 10), date: String((it.pull_request || {}).merged_at || "").slice(0, 10) };
+        }).filter(function (it) { return it.repo && it.n && it.url.indexOf("https://github.com/") === 0; });
+        try { localStorage.setItem(key, JSON.stringify({ t: Date.now(), items: items })); } catch (err) { /* storage blocked */ }
+        return items;
+      });
+  }
+  var newest = function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : b.n - a.n; };
+
+  // Rows are copies of the rows already in the list, so they keep the page's styling.
+  function fill(ul, items) {
+    var rows = ul.querySelectorAll("li");
+    if (!rows.length || !items.length) return;
+    var first = rows[0], rest = rows[1] || rows[0], out = document.createDocumentFragment();
+    items.forEach(function (it, i) {
+      var li = (i ? rest : first).cloneNode(true), a = li.querySelector("a"), small = li.querySelector("small");
+      if (!a || !small) return;
+      a.href = it.url; a.textContent = known[it.url] || clean(it.title);
+      small.textContent = it.repo + " #" + it.n + " · " + merged + " " + it.date;
+      out.appendChild(li);
+    });
+    if (!out.childNodes.length) return;
+    ul.innerHTML = ""; ul.appendChild(out);
+  }
+
+  search("merged").then(function (all) {
+    all = all.filter(function (it) { return it.date; }).sort(newest);
+    if (!all.length) return;
+    document.documentElement.setAttribute("data-oss-live", String(all.length));   // marks that the live list arrived
+    if (latest) fill(latest, all.slice(0, LATEST));
+
+    var groups = RULES.map(function (r) { return { name: r[0], items: [] }; });
+    all.forEach(function (it) {
+      var name = projectOf(it.repo), g = null;
+      groups.forEach(function (x) { if (x.name === name) g = x; });
+      if (!g) groups.push(g = { name: name, items: [] });
+      g.items.push(it);
+    });
+    groups = groups.filter(function (g) { return g.items.length; });
+
+    if (projects) {
+      var card = projects.querySelector(".project"), out = document.createDocumentFragment();
+      if (card && card.querySelector("h3") && card.querySelector("ul.prs li")) {
+        groups.forEach(function (g) {
+          var copy = card.cloneNode(true);
+          copy.querySelector("h3").textContent = g.name;
+          fill(copy.querySelector("ul.prs"), g.items);
+          out.appendChild(copy);
+        });
+        projects.innerHTML = ""; projects.appendChild(out);
+      }
+    }
+
+    if (chips && chips.querySelector("mark")) {
+      // "Latest projects": by the newest pull request in each project, merged or opened and still open.
+      search("open").then(function (open) {
+        var last = {}, chip = chips.querySelector("mark"), out = document.createDocumentFragment();
+        var seen = function (name, date) { if (date && (!last[name] || date > last[name])) last[name] = date; };
+        groups.forEach(function (g) { seen(g.name, g.items[0].date); });
+        open.forEach(function (it) { seen(projectOf(it.repo), it.opened); });
+        Object.keys(last).sort(function (a, b) { return last[a] < last[b] ? 1 : -1; }).slice(0, CHIPS).forEach(function (name) {
+          var copy = chip.cloneNode(true); copy.textContent = name; out.appendChild(copy);
+        });
+        if (out.childNodes.length) { chips.innerHTML = ""; chips.appendChild(out); }
+        document.documentElement.setAttribute("data-oss-live-open", String(open.length));
+      }).catch(function () { /* offline or rate limited: the chips in the page stay */ });
+    }
+  }).catch(function () { /* offline or rate limited: the lists in the page stay */ });
+})();
+</script>
+<!-- /wp:html -->

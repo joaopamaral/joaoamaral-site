@@ -446,8 +446,8 @@ window.TEXTS = {
       pt: "Artigos"
     },
     writingSoon: {
-      en: "More on the way: articles on the contributions that taught me the most.",
-      pt: "Mais a caminho: artigos sobre as contribuições que mais me ensinaram."
+      en: "More on the way...",
+      pt: "Mais a caminho..."
     },
     // Articles shown on the home page, newest first. `title` stays in the language it was published in.
     posts: [
